@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data: database, logs, screenshots, rendered media and the Chrome profile with your logins
+data/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Your own music tracks (check their licences before committing any)
+brands/*/music/*
+!brands/*/music/README.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

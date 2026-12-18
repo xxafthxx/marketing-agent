@@ -1,0 +1,29 @@
+# Global settings. Per-brand settings live in brands/<slug>/profile.yaml.
+
+llm:
+  host: http://localhost:11434
+  # Tested on this PC (RTX 3060 12 GB, 32 GB RAM):
+  #   gemma4:26b  best writing, ~95 s per week (MoE, partly in RAM)   <- default
+  #   gemma4:12b  very close, ~35 s per week; use it if 26b feels slow
+  #   avoid qwen3.5:9b (factual slips) and qwen2.5-coder (code model)
+  model: gemma4:26b
+  temperature: 0.8
+  num_ctx: 8192
+
+dashboard:
+  host: 127.0.0.1          # localhost only
+  port: 8765
+
+runner:
+  check_every_minutes: 3
+  # Hard safety limits across all brands, on top of each brand's own cadence.
+  max_posts_per_day_per_channel: 3
+  min_minutes_between_posts: 30
+
+browser:
+  # Dedicated Chrome profile used only by this app (you log in once with login_facebook.bat).
+  profile_dir: data/chrome-profile
+  channel: chrome          # use the installed Google Chrome
+  # true = do everything except the final "Post" click (for testing). The dashboard
+  # also has a per-post "Dry run" button regardless of this setting.
+  dry_run: false

@@ -1,0 +1,181 @@
+# Brand profile. To add a brand: copy this folder to brands/<new-slug>/ and edit. No code changes.
+# "Acme Page Check" is a fictional demo brand. Replace everything here with your own brand.
+
+name: Acme Page Check
+slug: example
+language: English
+timezone: Europe/London
+
+what_it_is: >
+  A (fictional) self-serve online tool. Anyone pastes the address of a web page and gets a free design score
+  out of 100 and a technical score in about two minutes. The design score rates eight areas from 0 to 10.
+  The technical check covers speed, SEO, accessibility and security, with every problem explained in plain
+  language. For a small one-off payment the tool generates a redesign concept of the same page.
+
+# How a post should speak.
+voice: >
+  The brand speaks as "we" or directly to "you". The tool does the work automatically, in minutes.
+
+audience: >
+  Small business owners whose site is a few years old; web designers who want a score and a problem list
+  for a client meeting; marketers who need quick, forwardable audits.
+
+# The journey a post can point people along. Usually point to step 1.
+funnel:
+  - Free scores for any page, about two minutes, no sign-up.
+  - "Redesign concept of that page: €3. Complete package with HTML download: €8."
+
+# Facts the writer may use. It must not invent others.
+facts:
+  - "The eight design areas: first impression, layout and hierarchy, typography, colour and contrast, imagery, mobile experience, trust, calls to action."
+  - The page is checked on desktop and on a phone.
+  - Users must own the site or have permission to assess it.
+
+tone: >
+  Plain, friendly, confident, concrete. Short sentences. No hype words, no fake urgency.
+  At most two emojis per post, often none.
+
+do:
+  - Make each post useful on its own, even for people who never click.
+  - Use the concrete facts above instead of vague claims.
+  - End with one short, low-pressure call to action.
+dont:
+  - Name or criticise a real business.
+  - Promise results (more sales, ranking #1).
+  - Use more than three hashtags.
+
+links:
+  main: https://example.com/
+  contact: https://example.com/contact
+
+hashtags: [webdesign, websiteaudit, smallbusiness, ux, redesign]
+
+# Weekly cadence. Times are local (timezone above). A post is placed at a random minute inside
+# one of the windows; if the PC was off it may still go out late, but only before the window ends.
+cadence:
+  posts_per_week: 5
+  days: [mon, tue, wed, thu, fri, sat]
+  windows: ["09:30-11:30", "18:00-20:00"]
+  late_minutes: 120
+
+# How many of each kind per week (scaled to posts_per_week; fractions alternate week to week).
+content_mix:
+  tip: 2
+  use_case: 1
+  offer: 1
+  question: 1
+
+# Post kinds. "angles" rotate so the same angle is not reused until the others have been used.
+content_kinds:
+  tip:
+    guide: >
+      One practical check the reader can do on their own page today. Explain what good looks like and a
+      quick way to test it. Teach first; mention the free scores only at the end.
+    angles:
+      - "First impression: is it clear what you do, for whom and where within five seconds?"
+      - "Typography: font size and readability on a phone"
+      - "Colour and contrast: text people can actually read"
+      - "Mobile experience: most visitors are on a phone"
+      - "Calls to action: one obvious next step"
+      - "Speed: heavy images and slow first load"
+  use_case:
+    guide: >
+      Show how one specific type of person uses the tool, with a concrete mini-scenario.
+    angles:
+      - "Web designers: walk into a client meeting with a score and a problem list"
+      - "Online shops: check a landing page before spending on ads"
+      - "Small business owners: see what holds your site back before paying anyone"
+  offer:
+    guide: >
+      Present the paid redesign plainly: what you get and how long it takes. One offer per post, no pressure.
+    angles:
+      - "From free scores to a redesigned page in about ten minutes"
+  question:
+    guide: >
+      An engagement question about websites that is short, specific and easy to answer. Do not sell.
+    angles:
+      - "What makes you leave a website in the first five seconds?"
+      - "What should every small business homepage show above the fold?"
+
+channels:
+  facebook_page:
+    enabled: true
+    publisher: facebook_browser   # or facebook_api (README, "Publishing through the official APIs")
+    page_url: "https://www.facebook.com/YourPage"
+    page_name: Acme Page Check    # must match the Page name exactly; the publisher checks it
+    auto_approve: false           # nothing posts without approval unless this is true
+    page_id: ""                   # needed only for facebook_api; the token goes in .env, never here
+    ai_label: true
+  linkedin:
+    enabled: false
+    publisher: linkedin_api
+    author: "urn:li:organization:0000000"   # or urn:li:person:<id>
+    page_name: Acme Page Check
+    auto_approve: false
+  instagram:
+    enabled: false
+    publisher: instagram_api
+    ig_user_id: ""
+    page_name: Acme Page Check
+    auto_approve: false
+
+images_for_kinds: [offer, use_case]
+
+# Real before/after examples. A showcase is only used when owner_agreed or anonymized is true.
+showcases: []
+
+# Generated visuals (images and videos) for every post, rendered locally in the brand style.
+visuals:
+  enabled: true
+  size: [1080, 1350]          # images: 4:5 feed format
+  reel_size: [1080, 1920]     # videos: 9:16
+  audio: {enabled: true, music: auto, music_volume: 0.55, effects: false}
+  logo_svg: assets/logo.svg
+  fonts_dir: assets/fonts
+  footer: example.com
+  theme_rotation: [paper, night]
+  themes:
+    paper:
+      mode: light
+      heading: serif
+      colors: {paper: "#f6f3ee", card: "#ffffff", ink: "#15171c", ink2: "#2a2e37", muted: "#666c78",
+               line: "#e6e1d8", accent: "#2f6bff", inv_bg: "#15171c", inv_ink: "#ffffff",
+               bar: "#ece8e1", bar_field: "#ffffff", device: "#15171c"}
+    night:
+      mode: dark
+      heading: sans
+      glow: true
+      colors: {paper: "#15151d", card: "#1f2029", ink: "#ffffff", ink2: "#d9dbe1", muted: "#9a9ea9",
+               line: "#2d2f3a", accent: "#2f6bff", inv_bg: "#15151d", inv_ink: "#ffffff",
+               bar: "#2a2b34", bar_field: "#1d1e26", device: "#0b0b10", dots: true}
+  by_kind:
+    tip: [tip_card, tip_reel]
+    use_case: [screenshot_card]
+    offer: [offer_card]
+    question: [question_card]
+  screenshots:
+    tool_home: {url: "https://example.com/", device: desktop}
+    tool_home_phone: {url: "https://example.com/", device: phone}
+  max_age_days: 7
+  steps:
+    - {title: Free scores, text: "Design, speed, SEO and security in about two minutes."}
+    - {title: Your page redesigned, text: "A new concept from your own text, logo and colours."}
+    - {title: Take the file, text: "Download the page as HTML for your developer."}
+  offer_plans:
+    - {name: Scores, price: Free, items: [Design score out of 100, every technical problem]}
+    - {name: Redesign, price: "€3", items: [Your page redesigned, desktop and phone]}
+    - {name: Complete package, price: "€8", badge: Best value, items: [HTML download, prioritised fixes]}
+
+# Posts in the brand voice. The writer imitates their style, never their wording.
+sample_posts:
+  - |
+    Open your website on your phone and try to find your phone number in under 5 seconds.
+
+    If you can't, your visitors can't either. Put it in the header and make it tappable.
+
+    Want a full check? Free design and technical scores for any page take about two minutes.
+  - |
+    Web designers: the hardest part of pitching a redesign is making the client see the problem.
+
+    Run their homepage through a check before the meeting. You walk in with a score and a plain-language
+    problem list instead of "your site looks old".
